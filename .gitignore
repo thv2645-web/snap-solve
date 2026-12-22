@@ -16,6 +16,8 @@ expo-env.d.ts
 *.orig.*
 ios/
 android/
+*.apk
+builds/
 
 # Environment variables & secrets
 .env

@@ -22,6 +22,7 @@
     },
     "android": {
       "package": "com.snapsolve.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B0F1A"

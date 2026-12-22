@@ -4,6 +4,14 @@ Snap a photo of any **Math or STEM** problem and automatically get a clear, step
 
 Built with **React Native (Expo SDK 58 + TypeScript)**, configurable **Vision AI** (**Google Gemini** or **OpenAI**), and a built-in **Offline Math Solver** powered by `mathjs` so core algebra, calculus, and unit calculations work even without an internet connection or API key.
 
+## Download Android APK
+
+Get the standalone installable Android APK directly from **[Releases](https://github.com/thv2645-web/snap-solve/releases/latest)** — no Expo Go or computer required.
+
+1. Download `SnapSolve-v1.0.0.apk` on your Android phone.
+2. Tap the file to install (enable **Install unknown apps** for your browser or Files app if prompted).
+3. Open **SnapSolve** — use the built-in Offline Math Solver right away, or add a Gemini / OpenAI API key in **Settings** for automatic photo problem solving.
+
 ## Features
 
 - **Point, Snap & Auto-Solve** — Full-screen live camera viewfinder with corner framing brackets, flash cycling, front/back switch, subject focus chips (`Auto`, `Math`, `Physics`, `Chemistry`), gallery import, and instant automatic solving on capture.
@@ -61,6 +69,7 @@ snap-solve/
 ├── index.ts                      # Expo entry point
 ├── app.json                      # Permissions, plugins, icons & splash config
 ├── assets/                       # App icon, adaptive icon, splash & favicon
+├── eas.json                      # EAS Build profiles (APK preview & production AAB)
 ├── src/
 │   ├── components/               # BottomTabBar, StepCard, ScanningOverlay, ManualSolveModal
 │   ├── constants/                # Model presets, sample problems, dark theme palette
@@ -70,7 +79,28 @@ snap-solve/
 │   ├── storage/                  # secureKeys, settingsStorage, historyStorage
 │   ├── types/                    # Domain types & SolverError
 │   └── utils/                    # imageProcessor (SDK 58), formatters
-└── .github/workflows/ci.yml      # Automated typecheck & Vitest suite
+└── .github/workflows/
+    ├── ci.yml                    # Automated typecheck & Vitest suite
+    └── build-apk.yml             # Automated Android APK build & GitHub Release publisher
+```
+
+## Building the Android APK
+
+### Option 1 — GitHub Actions (No local Android SDK needed)
+- Open **Actions → Build Android APK → Run workflow** to produce a downloadable APK artifact, **or**
+- Push a version tag (e.g. `git tag v1.0.1 && git push origin v1.0.1`) to automatically build and publish the APK to GitHub Releases.
+
+### Option 2 — Local Gradle Build
+Requires Java 21 and the Android SDK (`ANDROID_HOME` configured):
+
+```bash
+npm run build:apk
+# Output: android/app/build/outputs/apk/release/app-release.apk
+```
+
+### Option 3 — EAS Cloud Build
+```bash
+npx eas-cli build -p android --profile preview
 ```
 
 ## Development & Testing
