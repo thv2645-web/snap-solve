@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "SnapSolve",
+    "slug": "snap-solve",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "snapsolve",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B0F1A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.snapsolve.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow SnapSolve to take photos of math and STEM problems to solve them automatically.",
+        "NSPhotoLibraryUsageDescription": "Allow SnapSolve to pick photos of problems from your library."
+      }
+    },
+    "android": {
+      "package": "com.snapsolve.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B0F1A"
+      },
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SnapSolve to take photos of math and STEM problems to solve them automatically.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow SnapSolve to pick photos of problems from your library."
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}
